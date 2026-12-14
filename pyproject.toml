@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-llms-atmorouter"
+version = "0.1.0"
+description = "LlamaIndex LLM integration for AtmoRouter: the AtmoRouter class for the AtmoRouter OpenAI-compatible API."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<4.0"
+authors = [{ name = "AtmoRouter", email = "admin@atmorouter.dev" }]
+keywords = ["atmorouter", "llama-index", "llamaindex", "llm", "openai-compatible"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+dependencies = [
+  "llama-index-core>=0.14.3,<0.15",
+  "llama-index-llms-openai-like>=0.8.0,<0.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21", "build", "twine"]
+
+[project.urls]
+Homepage = "https://atmorouter.dev"
+Documentation = "https://atmorouter.dev/docs"
+Source = "https://github.com/atmorouterdev/llama-index-llms-atmorouter"
+Issues = "https://github.com/atmorouterdev/llama-index-llms-atmorouter/issues"
+
+[tool.hatch.build.targets.sdist]
+include = ["llama_index/", "tests/", "examples/", "README.md", "LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+include = ["llama_index/"]
+
+[tool.llamahub]
+contains_example = false
+import_path = "llama_index.llms.atmorouter"
+
+[tool.llamahub.class_authors]
+AtmoRouter = "atmorouterdev"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: calls the real API; needs ATMOROUTER_API_KEY"]
+addopts = "-m 'not live'"
